@@ -196,7 +196,7 @@ To further illustrate the practical value, extensibility, and potential of OGR, 
 - **Case 1: [Identification of *indica-japonica* Introgression](applications/1.identification_of_indica-japonica_introgression/README.md)**
 
   This case aims to exploit the capacity of the OGR foundation model for fine-scale inference of subspecies origin across the rice genome, enabling the identification of introgression between *indica* (*Oryza sativa* subsp. *indica*) and *japonica* (*Oryza sativa* subsp. *japonica*). Current phylogenetic methods and SNP-based population comparison analysis are often dependent on reference genomes. They are not readily scalable to newly introduced samples without reconstructing population comparison frameworks, and may be biased in genomic regions with low sequence diversity. So we proposed an alignment- and variant-free framework based on OGR that operates directly on genome assemblies for fine-scale and robust detection of *indica*-*japonica* introgression.
-- **Case 2: [Trait-Associated Loci Finding](applications/2.identification_of_trait-associated_loci/Readme.md)**
+- **Case 2: [Trait-Associated Loci Finding](applications/2.identification_of_trait-associated_loci/Readme_en.md)**
 
   This repository demonstrates a reproducible workflow for identifying rice candidate loci from bidirectional attention signals produced by OneGenome-Rice. The workflow reconstructs sample-specific sequences from variants, extracts forward and reverse-complement attention, performs position-level group comparisons, and summarizes gene-level differential signals in selected candidate regions.
 - **Case 3: [Gene Expression Prediction of DNA Sequence](applications/3.gene_expression_prediction_of_DNA_sequence/README.md)**
@@ -223,7 +223,7 @@ The model training process was conducted on the 021 Large Science Model, Zero2X 
 
 ## 8. Contact
 
-For project-related questions, please submit an [issue](https://github.com/ZhejiangLab/OneGenomeRice/issues).
+For project-related questions, please submit an [issue](https://github.com/zhejianglab/OneGenome-Rice/issues).
 
 For general inquiries, you can reach us at:
 📧[opensource@zhejianglab.org](mailto:opensource@zhejianglab.org) · 📧[OneGenomeRice@zhejianglab.org](mailto:OneGenomeRice@zhejianglab.org) · 📧[bgi-plant@genomics.cn](mailto:bgi-plant@genomics.cn)
