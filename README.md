@@ -140,7 +140,7 @@ To further illustrate the practical value, extensibility, and potential of OGR, 
 The model training process was conducted on the 021 Large Science Model, Zero2X open platform, and Nanhu Computing Framework.
 
 
-## 8. Citation and Acknowledgements(TODO!)
+## 8. Citation and Acknowledgements
 We acknowledge the Human Pangenome Reference Consortium (HRPC; BioProject ID: PRJNA730823) and its funding agency, the National Human Genome Research Institute (NHGRI), for providing publicly available data. We also thank the BGI AI team for technical assistance.
 
 If you use this work in your research, please cite the following paper:
