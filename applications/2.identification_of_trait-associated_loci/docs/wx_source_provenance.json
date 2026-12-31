@@ -1,0 +1,91 @@
+{
+  "source_workflow": "0902_muxi_fullChr",
+  "note": "Source hashes identify the migration baseline, not the final adapted code; source data and outputs are not copied.",
+  "files": [
+    {
+      "source": "0902_muxi_fullChr/Scripts/generate_windows.py",
+      "target": "Scripts/wx/generate_windows.py",
+      "source_sha256": "b1175509fa0b49077b3a9f831bc611b23d3d47a55b676ee1454a254b77d89596"
+    },
+    {
+      "source": "0902_muxi_fullChr/Scripts/chr6_pipeline.py",
+      "target": "Scripts/wx/chr6_pipeline.py",
+      "source_sha256": "aa1f0a162af41ff84432aae2b46c3c566a15acb4d7124f8881dd1ec18243146b"
+    },
+    {
+      "source": "0902_muxi_fullChr/Scripts/chr6_worker.py",
+      "target": "Scripts/wx/chr6_worker.py",
+      "source_sha256": "b0643ce90fa31a0ec1dc3314ce9ad90992975302637da082897f065990bf4dd5"
+    },
+    {
+      "source": "0902_muxi_fullChr/Scripts/merge_stats.py",
+      "target": "Scripts/wx/merge_stats.py",
+      "source_sha256": "4e094f32569115cbdb5ed18295a5c891ce2a0977726b256d7f734433afed9afd"
+    },
+    {
+      "source": "0902_muxi_fullChr/Scripts/summarize_genes.py",
+      "target": "Scripts/wx/summarize_genes.py",
+      "source_sha256": "c80fa6548b983dafdc23923c5f1707c549133b8064863cfe19ae961701a348b9"
+    },
+    {
+      "source": "0902_muxi_fullChr/Scripts/status.py",
+      "target": "Scripts/wx/status.py",
+      "source_sha256": "77b74c7af297a6efd8e9cf463db4308dd6a4e22871a653e9b0f6a840f80dc488"
+    },
+    {
+      "source": "0902_muxi_fullChr/Scripts/validate_attention_kernel.py",
+      "target": "Scripts/wx/validate_attention_kernel.py",
+      "source_sha256": "780a516da87e871d979597c4ece2e122b80038a80473d6f458640612046b8262"
+    },
+    {
+      "source": "0902_muxi_fullChr/Scripts/lib/__init__.py",
+      "target": "Scripts/wx/lib/__init__.py",
+      "source_sha256": "5211dc611f6a9270908b2020a99d69d36797bffafdbbde7defb20fb20c28a304"
+    },
+    {
+      "source": "0902_muxi_fullChr/Scripts/lib/aggregation.py",
+      "target": "Scripts/wx/lib/aggregation.py",
+      "source_sha256": "284c33e6205dc9b1adb95f1ddaabf2b76d7d95fd770de540cebc98ca4fc7d185"
+    },
+    {
+      "source": "0902_muxi_fullChr/Scripts/lib/attention_kernel.py",
+      "target": "Scripts/wx/lib/attention_kernel.py",
+      "source_sha256": "4c58e0b7c94e45a25df1b920dc5172c0c55f3b4c6ac6135ad08884db3c60f249"
+    },
+    {
+      "source": "0902_muxi_fullChr/Scripts/lib/config_utils.py",
+      "target": "Scripts/wx/lib/config_utils.py",
+      "source_sha256": "662035f8279805ce78bb75ce2dbfdaf64698d01581aa977ef0f9feaace94e89d"
+    },
+    {
+      "source": "0902_muxi_fullChr/Scripts/lib/sequence_builder.py",
+      "target": "Scripts/wx/lib/sequence_builder.py",
+      "source_sha256": "5711af11ed4f5fb032354dbacc781c6752b38e9a0f5d7070bd9f52fc85e1542c"
+    },
+    {
+      "source": "0902_muxi_fullChr/Scripts/tests/test_aggregation.py",
+      "target": "Scripts/wx/tests/test_aggregation.py",
+      "source_sha256": "41c44e7bae91c29568e2ed96547331891a714213c8a33484cb9c4d176792338f"
+    },
+    {
+      "source": "0902_muxi_fullChr/Scripts/tests/test_attention_kernel.py",
+      "target": "Scripts/wx/tests/test_attention_kernel.py",
+      "source_sha256": "180998c6e7514f811e57243cf04014c595645fb4c01612b74dc38000485839f7"
+    },
+    {
+      "source": "0902_muxi_fullChr/Scripts/tests/test_manifests_and_merge.py",
+      "target": "Scripts/wx/tests/test_manifests_and_merge.py",
+      "source_sha256": "b1f0697a70151f3ba4e799daf70a38c8a07f8acddda16908be5ff57007f6f6fc"
+    },
+    {
+      "source": "0902_muxi_fullChr/Scripts/tests/test_sequence_builder.py",
+      "target": "Scripts/wx/tests/test_sequence_builder.py",
+      "source_sha256": "f43062d8cbda8e07fae7b9f9663ce24397afbed6ab2508aab1df04d55a5f68f5"
+    },
+    {
+      "source": "0902_muxi_fullChr/Scripts/tests/test_worker_integration.py",
+      "target": "Scripts/wx/tests/test_worker_integration.py",
+      "source_sha256": "fb2ceeeeb71dfcb0536ee4b4b1325e60f3ab920bc8ea63382dcf78a6a2742948"
+    }
+  ]
+}

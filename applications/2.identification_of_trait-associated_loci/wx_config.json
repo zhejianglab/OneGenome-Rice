@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "chromosome": {
+    "name": "Chr6",
+    "contig": "6",
+    "analysis_length": 31247557,
+    "coordinate_system": {
+      "bed": "0-based-half-open",
+      "output_positions": "1-based-reference"
+    }
+  },
+  "windows": {
+    "length": 32000,
+    "stride": 8000,
+    "terminal_anchor": true,
+    "bed": "Results/glutinous/manifests/chr6_32k_stride8k.bed",
+    "tiles_tsv": "Results/glutinous/manifests/chr6_tiles.tsv"
+  },
+  "attention": {
+    "horizon": 16000,
+    "layer_index": -2,
+    "include_self": true,
+    "kernel": "fixed-horizon-full-causal-softmax",
+    "normalization": {
+      "method": "divide_by_uniform_causal_expectation",
+      "expectation": "sum_{q=p}^{p+D} 1/(q+1)",
+      "scope": "token-index-within-window",
+      "outside_kernel": true
+    }
+  },
+  "tiling": {
+    "tile_size": 64000,
+    "boundary_policy": "trim_incomplete_direction",
+    "order": "coordinate",
+    "anchor_position_1based": 1768139,
+    "anchor_label": "Wx midpoint (LOC_Os06g04200)"
+  },
+  "samples": {
+    "phenotype": "Data/glutinous.tsv",
+    "sample_id_column": "SampleID",
+    "trait_column": "Trait",
+    "count": 200
+  },
+  "data": {
+    "vcf": "Data/wx_alk_context.vcf.gz",
+    "vcf_index": "Data/wx_alk_context.vcf.gz.tbi",
+    "fasta": "Data/osa1_r7.asm.fa.gz",
+    "annotation_gff": "Data/osa1_r7.Chr6.gff3.gz",
+    "font": null,
+    "model": "Data/OneGenomeRice_model",
+    "vcf_scope": "context-windows",
+    "vcf_scope_confirmed": true,
+    "vcf_coverage": "Data/wx_alk_context.vcf.gz.coverage.json"
+  },
+  "consensus": {
+    "policy": "legacy_nonreference_diploid_consensus_explicit",
+    "missing_genotype": "N_over_REF_span",
+    "heterozygous_ref_alt": "choose_nonreference",
+    "heterozygous_alt_alt": "choose_larger_allele_index",
+    "deletion": "keep_anchor_and_mask_remaining_REF_bases_with_N",
+    "complex": "use_ALT_anchor_and_mask_remaining_REF_bases_with_N",
+    "insertion_coordinate": "map_all_inserted_tokens_to_anchor_reference_coordinate"
+  },
+  "aggregation": {
+    "insertion_collapse": "mean",
+    "window_accumulation": "per_sample_per_coordinate_sum_and_count",
+    "output_dtype": "float32"
+  },
+  "runtime": {
+    "batch_size": 1,
+    "block_rows": 512,
+    "torch_dtype": "bfloat16",
+    "device": "cuda:0",
+    "local_files_only": true,
+    "attn_implementation": "sdpa"
+  },
+  "project": {
+    "name": "OGR Wx chromosome-wide locus prioritization",
+    "root": ".",
+    "reference_build": "OSA1/R7",
+    "annotation_release": "MSU_osa1r7"
+  },
+  "output": {
+    "run_root": "Results/glutinous/current",
+    "display_bin_bp": 5000
+  },
+  "environment": {
+    "conda_env": "",
+    "conda_sh": ""
+  },
+  "analysis": {
+    "mode": "regions",
+    "regions": [
+      {
+        "name": "Wx",
+        "start": 1748138,
+        "end": 1788138
+      },
+      {
+        "name": "ALK",
+        "start": 6730847,
+        "end": 6770847
+      }
+    ],
+    "coordinates": "0-based-half-open",
+    "note": "40-kb output intervals centered on R7 gene midpoints; context windows extend beyond output intervals."
+  },
+  "resources": {
+    "model_repo": "ZhejiangLab/OneGenome-Rice",
+    "model_revision": "6d358801465c3664771a072ec1773e408e2c006b",
+    "model_page": "https://huggingface.co/ZhejiangLab/OneGenome-Rice",
+    "reference_url": "https://rice.uga.edu/osa1r7_download/osa1_r7.asm.fa.gz",
+    "annotation_url": "https://rice.uga.edu/osa1r7_download/osa1_r7.all_models.gff3.gz",
+    "annotation_page": "https://rice.uga.edu/download_osa1r7.shtml"
+  }
+}

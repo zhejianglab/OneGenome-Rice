@@ -1,0 +1,14 @@
+{
+  "validated_at_utc": "2026-10-22T08:43:54.466176+00:00",
+  "vcf_bytes": 115397,
+  "vcf_sha256": "0437a34c95ee70bcfd13478413aa99c0b7b3adddc01bcd6d74df46c99e2f983b",
+  "records_compared": 3434,
+  "genotype_and_phase_pairs_compared": 686800,
+  "context_windows_compared": 18,
+  "sample_window_pairs_compared": 3600,
+  "all_sequences_and_forward_reverse_coordinate_maps_equal_source": true,
+  "public_subset_inputs_validated_with_local_reference_and_model": true,
+  "full_chr6_rejected_subset": true,
+  "sequence_verification_seconds": 21.37248245626688,
+  "gpu_inference_performed": false
+}

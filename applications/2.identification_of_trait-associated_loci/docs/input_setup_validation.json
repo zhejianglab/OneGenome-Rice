@@ -1,0 +1,28 @@
+{
+  "validated_at_utc": "2026-10-22T08:31:35.389001+00:00",
+  "total_tests_passed": 77,
+  "public_setup_tests": 8,
+  "tested_environment": "vllm / Python 3.12",
+  "checks": {
+    "clean_clone_missing_model_reference_annotation": "reports expected paths, verified sources, next commands; exits 1; read-only",
+    "public_nasq_paths": "relative Data/ paths, bundled R7 Chr3 annotation",
+    "local_nasq_input_check": "passed; 2099 matched finite phenotypes",
+    "local_wx_input_check": "passed",
+    "sharded_weights_and_missing_shards": "passed",
+    "explicit_reference_preparation_and_no_overwrite": "passed using toy reference",
+    "annotation_download_filter_and_no_overwrite": "passed with mocked download",
+    "missing_dependencies_pip_mapping": "passed",
+    "missing_config_shell_error": "passed",
+    "python_and_shell_syntax": "passed",
+    "public_wx_context_subset": "Bundled VCF, index and coverage accepted; missing-model/reference guidance retained"
+  },
+  "not_performed": [
+    "public multi-GB model weight download",
+    "full reference network download",
+    "new NASQ or Wx scientific inference"
+  ],
+  "known_external_prerequisite": "Model/reference preparation still required; default Wx context VCF is now bundled. Only optional full Chr6 requires complete VCF input.",
+  "public_model_repository": "ZhejiangLab/OneGenome-Rice",
+  "public_model_revision": "6d358801465c3664771a072ec1773e408e2c006b",
+  "log_sha256": "f15b2d213f5cdc6eaba018e4770808b4a8f22f6ac3a1cc5686d30dd6241b14b2"
+}

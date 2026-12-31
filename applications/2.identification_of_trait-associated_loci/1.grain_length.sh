@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
+export USE_TF="${USE_TF:-0}"
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-CONFIG="${CONFIG:-${ROOT_DIR}/default_config.json}"
+CONFIG="${CONFIG:-${ROOT_DIR}/grain_length_config.json}"
 export MPLCONFIGDIR="${MPLCONFIGDIR:-${ROOT_DIR}/Results/.mplconfig}"
 mkdir -p "${MPLCONFIGDIR}"
 

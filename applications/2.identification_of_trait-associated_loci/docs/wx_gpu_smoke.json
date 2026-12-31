@@ -1,0 +1,43 @@
+{
+  "validated_at_utc": "2026-10-20T07:21:47.254683+00:00",
+  "environment": "vllm, Python3.12, torch2.8.0, transformers4.57.1",
+  "short_eager_checkpoint_comparison": {
+    "acceptance_allclose": true,
+    "acceptance_rationale": "Streaming and eager softmax use different block/reduction orders; MACA bfloat16 showed deterministic max_abs\u22480.004 with Pearson>0.999999 on all eight cards.",
+    "atol": 0.005,
+    "horizon": 64,
+    "layer_index": -2,
+    "length": 256,
+    "max_abs": 0.0010137557983398438,
+    "max_mean_abs": 0.0015,
+    "mean_abs": 0.00010487159306649119,
+    "min_pearson": 0.99999,
+    "p99_abs": 0.0003935737768188119,
+    "passed": true,
+    "pearson": 0.99999998610798,
+    "rmse": 0.00014706778165418655,
+    "rtol": 0.005,
+    "strict_allclose_atol_0.002_rtol_0.002": true
+  },
+  "single_forward_window": {
+    "passed": true,
+    "device": "NVIDIA A40",
+    "physical_gpu": 1,
+    "sample_id": "IRIS_313.11006",
+    "window_bed": [
+      1720000,
+      1752000
+    ],
+    "sequence_tokens": 32041,
+    "batch_size": 1,
+    "block_rows": 512,
+    "horizon_tokens": 16000,
+    "elapsed_seconds": 2.462938252836466,
+    "peak_allocated_GiB": 3.089367389678955,
+    "peak_reserved_GiB": 3.875,
+    "score_min": 0.018012819811701775,
+    "score_max": 130.63095092773438,
+    "scope": "ONE real sample, ONE 32k reference window, forward only; not full demo"
+  },
+  "full_demo_completed": false
+}

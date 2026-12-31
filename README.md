@@ -21,7 +21,7 @@ The subsections below summarize training data, model architecture, and training 
 
 ### Training Data
 
-The training corpus is a **QC-filtered pangenome of 422 rice genomes** spanning cultivated and wild *Oryza* diversity. For preprocessing and sampling details, see the [table](figure/422%20Curated%20Assembled%20Genome%20Collection.tsv)
+The training corpus is a **QC-filtered pangenome of 422 rice genomes** spanning cultivated and wild *Oryza* diversity. For preprocessing and sampling details, see the [table](<figure/422%20Curated%20Assembled%20Genome%20Collection.tsv>)
 
 - **Provenance:** assemblies come from **open datasets** published in the literature (public archives and associated papers).
 - **Encoding:** raw DNA with a nucleotide-level tokenizer (A/T/C/G/N and special tokens).
@@ -37,69 +37,6 @@ OGR follows a Transformer decoder with **Mixture-of-Experts (MoE)** layers. Main
 The following table summarizes key specifications.
 
 <div align="center">
-
-<table>
-  <thead>
-    <tr>
-      <th align="center"><strong>Model Specification</strong></th>
-      <th align="center"><strong>OneGenome-Rice (OGR)</strong></th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td align="center" colspan="2"><strong>Model Scale</strong></td>
-    </tr>
-    <tr>
-      <td align="center">Total Parameters</td>
-      <td align="center">1.25B</td>
-    </tr>
-    <tr>
-      <td align="center">Activated Parameters</td>
-      <td align="center">0.33B</td>
-    </tr>
-    <tr>
-      <td align="center" colspan="2"><strong>Architecture</strong></td>
-    </tr>
-    <tr>
-      <td align="center">Architecture</td>
-      <td align="center">MoE</td>
-    </tr>
-    <tr>
-      <td align="center">Number of Experts</td>
-      <td align="center">8</td>
-    </tr>
-    <tr>
-      <td align="center">Selected Experts per Token</td>
-      <td align="center">2</td>
-    </tr>
-    <tr>
-      <td align="center">Number of Layers</td>
-      <td align="center">12</td>
-    </tr>
-    <tr>
-      <td align="center">Attention Hidden Dimension</td>
-      <td align="center">1024</td>
-    </tr>
-    <tr>
-      <td align="center">Number of Attention Heads</td>
-      <td align="center">16 (GQA, 8 KV groups)</td>
-    </tr>
-    <tr>
-      <td align="center">MoE Hidden Dimension (per Expert)</td>
-      <td align="center">4096</td>
-    </tr>
-    <tr>
-      <td align="center">Vocabulary Size</td>
-      <td align="center">128 (padded)</td>
-    </tr>
-    <tr>
-      <td align="center">Context Length</td>
-      <td align="center">up to 1Mb</td>
-    </tr>
-  </tbody>
-</table>
-
-</div>
 
 ### Training Process
 
@@ -134,13 +71,13 @@ OGR pre-training is built on **[Megatron-LM](https://github.com/NVIDIA/Megatron-
 
 ## 3. Performance Evaluation
 
-  Across the 26 benchmark categories, OGR ranks first or second in 16 tasks, demonstrating strong overall performance and robust generalization across diverse genomic prediction tasks. The model performs particularly well in key regulatory and functional prediction tasks, including chromatin accessibility, histone modification, small RNA prediction, enhancer strength prediction, sweep region identification, and varieties classification, indicating its effectiveness in capturing genomic regulatory signals and functional patterns across multiple biological scales.
+  Across the 27 benchmark tasks, OGR ranks first or second in 12 tasks, demonstrating strong overall performance and robust generalization across diverse genomic prediction tasks. The model performs particularly well in key regulatory and functional prediction tasks, including chromatin accessibility, histone modification, sweep region identification, and varieties classification, indicating its effectiveness in capturing genomic regulatory signals and functional patterns across multiple biological scales.
 
-- **Short-sequence tasks:** OGR exhibits competitive overall performance, with strong results in chromatin accessibility, epigenetic mark prediction, and small RNA prediction, but relatively weaker performance in splice site recognition and variant detection.
+- **Short-sequence tasks:** OGR exhibits competitive overall performance, with strong results in chromatin accessibility and epigenetic mark prediction, but relatively weaker performance in splice site recognition and variant detection.
 - **Long-sequence tasks:** The model maintains stable performance across diverse tasks, showing advantages in variant detection over longer contexts, though it does not consistently lead in all categories.
 - **Single-nucleotide tasks:** OGR shows a noticeable performance gap in high-resolution predictions, reflecting limited capacity for nucleotide-level modeling.
-- **Sweep region identification:** The model demonstrates clear advantages in long-context settings (8kb–100kb), highlighting its ability to capture large-scale genomic signals.
-- **Varieties classification:** OGR consistently outperforms other models across increasing sequence lengths, emphasizing its capability in population structure and evolutionary pattern recognition.
+- **Sweep region identification:** The model demonstrates strong advantages in long-context settings (8kb–100kb), highlighting its ability to capture large-scale genomic signals.
+- **Varieties classification:** OGR outperforms other models at 8kb, 32kb, and 128kb sequence lengths, emphasizing its capability in population structure and evolutionary pattern recognition.
 - **AgroNT benchmark tasks:** The model achieves strong performance in chromatin accessibility prediction but shows limitations in poly(A) site and gene expression prediction, reflecting weaknesses in fine-grained regulatory modeling.
 
 <div align="center">
@@ -171,39 +108,26 @@ OGR models are available for download from [Hugging Face](https://huggingface.co
 
 <div align="center">
 
-| **Model** | **Total Params** |                      **Hugging Face**                      |                         **ModelScope**                         |
-| :-------------: | :--------------------: | :--------------------------------------------------------------: | :------------------------------------------------------------------: |
-|    OGR-1.25B    |         1.25B         | [🤗 Hugging Face](https://huggingface.co/ZhejiangLab/OneGenomeRice) | [🤖 ModelScope](https://modelscope.cn/models/zhejianglab/OneGenomeRice) |
-
-</div>
-
-
 ### Benchmark Download
-Benchmark is available for download from [Hugging Face](https://huggingface.co/datasets/ZhejiangLab/RiceBenchmark ) and [ModelScope](https://modelscope.cn/datasets/zhejianglab/RiceBenchmark ). 
+
+Benchmark is available for download from [Hugging Face](https://huggingface.co/datasets/ZhejiangLab/RiceBenchmark) and [ModelScope](https://modelscope.cn/datasets/zhejianglab/RiceBenchmark).
 
 <div align="center">
-
-| **Benchmark** | **Hugging Face** | **ModelScope** |
-| :-------------: | :--------------------------------------------------------------: | :------------------------------------------------------------------: |
-| RiceBenchmark | [🤗 Hugging Face](https://huggingface.co/datasets/ZhejiangLab/RiceBenchmark ) | [🤖 ModelScope](https://modelscope.cn/datasets/zhejianglab/RiceBenchmark ) |
-
-</div>
 
 ## 5. Application Scenarios
 
 To further illustrate the practical value, extensibility, and potential of OGR, we present four representative application cases.
 
-- **Case 1: [Identification of *indica-japonica* Introgression](applications/1.identification_of_indica-japonica_introgression/README.md)**
+- **Case 1: [Identification of *indica-japonica* Introgression](applications/1.OGR-Introgression_identification_of_indica-japonica_introgression/README.md)**
 
-  This case aims to exploit the capacity of the OGR foundation model for fine-scale inference of subspecies origin across the rice genome, enabling the identification of introgression between *indica* (*Oryza sativa* subsp. *indica*) and *japonica* (*Oryza sativa* subsp. *japonica*). Current phylogenetic methods and SNP-based population comparison analysis are often dependent on reference genomes. They are not readily scalable to newly introduced samples without reconstructing population comparison frameworks, and may be biased in genomic regions with low sequence diversity. So we proposed an alignment- and variant-free framework based on OGR that operates directly on genome assemblies for fine-scale and robust detection of *indica*-*japonica* introgression.
+  This case aims to exploit the capacity of the OGR foundation model for fine-scale inference of subspecies origin across the rice genome, enabling the identification of introgression between *indica* (*Oryza sativa* subsp. *indica*) and *japonica* (*Oryza sativa* subsp. *japonica*). Current phylogenetic methods and SNP-based population comparison analysis are often dependent on reference genomes. They are not readily scalable to newly introduced samples without reconstructing population comparison frameworks, and may be biased in genomic regions with low sequence diversity. So we proposed a framework based on OGR that operates directly on genome assemblies for fine-scale and robust detection of *indica*-*japonica* introgression.
 - **Case 2: [Trait-Associated Loci Finding](applications/2.identification_of_trait-associated_loci/Readme_en.md)**
 
   This repository demonstrates a reproducible workflow for identifying rice candidate loci from bidirectional attention signals produced by OneGenome-Rice. The workflow reconstructs sample-specific sequences from variants, extracts forward and reverse-complement attention, performs position-level group comparisons, and summarizes gene-level differential signals in selected candidate regions.
-- **Case 3: [Gene Expression Prediction of DNA Sequence](applications/3.gene_expression_prediction_of_DNA_sequence/README.md)**
+- **Case 3: [Gene Expression Prediction of DNA Sequence](applications/3.OGR-Prediction_gene_expression_prediction_of_DNA_sequence/README.md)**
 
   This repository implements a scalable, multi-modal deep learning framework for single-nucleotide resolution RNA-seq prediction. Given a genomic DNA sequence window, the model learns to predict strand-specific transcriptional output by jointly modeling sequence context and regulatory signals. The architecture leverages a pre-trained DNA foundation model as a sequence encoder, paired with a U-Net-style regression head designed for multi-track genomic signal prediction. The framework supports full-parameter fine-tuning, distributed data-parallel training, and efficient inference, enabling downstream applications such as cis-regulatory variant effect prediction, allele-specific expression modeling, and transcriptome-informed breeding design.
-
-- **Case 4: [Gene Expression Prediction Based on Multi-modal Data](applications/4.gene_expression_prediction_based_on_multi_modal_data/senario.md)**
+- **Case 4: [Gene Expression Prediction Based on Multi-modal Data](applications/4.OGR-Regulation_gene_expression_prediction_based_on_multi_modal_data/senario.md)**
 
   A central challenge in predictive genomics is linking static DNA sequence to dynamic, context-specific gene expression and traits. This scenario targets a concrete prediction task: given a genomic DNA sequence window and its aligned chromatin accessibility signal (ATAC-seq), predict the corresponding strand-specific RNA-seq signal at single-nucleotide resolution. By modeling DNA–ATAC interactions explicitly, the system aims to separate sequence-encoded potential from context-dependent activation, enabling base-level expression prediction that can support downstream analyses such as comparing regulatory conditions or simulating the effects of perturbations in silico.
 
@@ -221,7 +145,28 @@ To further illustrate the practical value, extensibility, and potential of OGR, 
 
 The model training process was conducted on the 021 Large Science Model, Zero2X open platform, and Nanhu Computing Framework.
 
-## 8. Contact
+
+## 8. Citation and Acknowledgements(TODO!)
+We acknowledge the Human Pangenome Reference Consortium (HRPC; BioProject ID: PRJNA730823) and its funding agency, the National Human Genome Research Institute (NHGRI), for providing publicly available data. We also thank the BGI AI team for technical assistance.
+
+If you use this work in your research, please cite the following paper:
+```
+@article{10.1016/j.molp.2026.12.017,
+title = {OneGenome-Rice: A genomic foundation model for rice},
+journal = {Molecular Plant},
+year = {2026},
+issn = {1674-2052},
+doi = {https://doi.org/10.1016/j.molp.2026.12.017},
+url = {https://www.sciencedirect.com/science/article/pii/S1674205226004429},
+author = {Bilian Qian and Chengwei Liang and Chao Qin and Chao Liu and Chunling Zhang and Chunyan Xu and Dongxu Li and Dong Yang and Duoyuan Chen and Guirong Xue and Hang He and He Zhang and Huiying He and Jiwei Xu and Junyang Zhang and Jian Sun and Lianguang Shang and Jinling Jiang and Keke Xia and Liyuan Zhong and Lingling Chen and Liucui Zeng and Longjiang Fan and Longqi Liu and Mumu Qin and Qian Li and Rui Huang and Shenjun Zhu and Shengwei Ma and Shiping Liu and Shiyu Zhang and Shuai Fu and Tong Wei and Xiaolong Xu and Xinye Jia and Xun Xu and Yi Jing and Yu Xu and Yutao Bian and Yinuo Zhao and Yunlong Xue and Yafei Guo and Zhan Xiao and Zhaorong Li and Zhefu Li and Zhen Yue and Ziqing Deng},
+keywords = {genomic foundation model, rice pangenome, long-context modeling, genetic introgression, gene expression prediction, precision breeding},
+abstract = {ABSTRACT
+Genomic foundation models offer new opportunities to interpret genomic sequences and biological functions. However, despite substantial advances in developing general-purpose and human-centric genomic foundation models, crop-specific models that capture extensive genomic diversity of cultivated rice and its wild relatives remain largely unexplored. Here we introduce OneGenome-Rice (OGR), a rice genomic foundation model pre-trained on 422 high-quality genomes of cultivated and wild rice. OGR is built upon a Mixture of Experts (MoE) transformer architecture with 1.25 billion parameters and supports an ultra-long context window of up to 1 Mb at single-nucleotide resolution. We established a comprehensive benchmark comprising 23 rice-specific tasks and evaluated OGR along with six other genomic foundation models. Compared with Evo2-7B, OGR has 82% fewer parameters but achieves comparable overall rankings across the 23 rice-specific benchmark tasks, ranking first in eight tasks and among the top two in 12 tasks. OGR performs particularly well in variety classification and the prediction of chromatin accessibility, histone modifications, enhancer strength and genotypes, whereas its performance is relatively weaker in splice site recognition and coding sequence identification, and its generalization to other plant species remained limited. Furthermore, we developed four OGR-based frameworks (OGR-Introgression, OGR-Prediction, OGR-Regulation and OGR-Mapping) and demonstrated the broad utility of OGR in identifying indica-japonica subspecies introgression, predicting gene expression from DNA sequences alone or in combination with chromatin accessibility profiles, and attention-based mapping of trait-associated genetic loci. Taken together, these results establish OGR as a promising computational foundation for rice functional genomics and precision breeding. The model weights, source code, and benchmark suite of OGR have been released for academic research and a web-based platform has been established for public access to OGR.}
+}
+```
+
+
+## 9. Contact
 
 For project-related questions, please submit an [issue](https://github.com/zhejianglab/OneGenome-Rice/issues).
 

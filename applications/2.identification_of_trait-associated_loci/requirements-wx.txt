@@ -1,0 +1,11 @@
+# Install the torch build appropriate for CUDA / ROCm / MACA separately.
+# Original inference used a Mixtral OGR checkpoint; validate on your runtime.
+numpy>=1.26
+pandas>=2.0
+scipy>=1.11
+matplotlib>=3.8
+pysam>=0.22
+cyvcf2>=0.30
+transformers>=4.44,<5
+safetensors>=0.4
+# torch>=2.2 is required (not pinned to a particular accelerator build here).

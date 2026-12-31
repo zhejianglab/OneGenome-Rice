@@ -1,0 +1,9 @@
+Results/
+__pycache__/
+*.pyc
+Data/osa1_r7.asm.fa*
+Data/glutinous_full_chr6.vcf.gz*
+Data/OneGenomeRice_model/*
+!Data/OneGenomeRice_model/Readme.md
+wx_config.local.json
+grain_length_config.local.json

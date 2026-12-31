@@ -1,0 +1,14 @@
+{
+  "resources": {
+    "model_repo": "ZhejiangLab/OneGenome-Rice",
+    "model_revision": "6d358801465c3664771a072ec1773e408e2c006b",
+    "model_page": "https://huggingface.co/ZhejiangLab/OneGenome-Rice",
+    "reference_url": "https://rice.uga.edu/osa1r7_download/osa1_r7.asm.fa.gz",
+    "annotation_url": "https://rice.uga.edu/osa1r7_download/osa1_r7.all_models.gff3.gz",
+    "annotation_page": "https://rice.uga.edu/download_osa1r7.shtml"
+  },
+  "model_api_verified_id": "ZhejiangLab/OneGenome-Rice",
+  "model_api_verified_revision": "6d358801465c3664771a072ec1773e408e2c006b",
+  "annotation_source_local_sha256": "e8421ecfa75bb68f7c38ab270c1188bf5966b2bfa10a0e94da6db5d92b3462b3",
+  "note": "Sources verified via public model API and official R7 download page; model weights were not downloaded or compared with the private analysis checkpoint. Bundled R7 Chr3/Chr6 GFFs are extracts of the R7 all-models GFF, not R6."
+}

@@ -1,0 +1,43 @@
+{
+  "validated_at_utc": "2026-10-22T08:49:48.497293+00:00",
+  "python": "3.13.7",
+  "versions": {
+    "numpy": "1.26.4",
+    "torch": "2.8.0+cu128",
+    "transformers": "4.57.0",
+    "scipy": "1.16.2",
+    "pysam": "0.24.1",
+    "cyvcf2": "0.31.4"
+  },
+  "checks": {
+    "test_count": 77,
+    "failed": 0,
+    "skipped": 0,
+    "shell_syntax": true,
+    "python_compileall": true,
+    "cpu_plan_windows": 18,
+    "cpu_plan_tiles": 2,
+    "local_indexed_inputs_and_model_artifacts": "passed",
+    "legacy_nasq_and_data_unchanged": true,
+    "pretrained_gpu_run_performed": "one real sample / one 32k forward window, NOT full demo",
+    "full_chromosome_recomputed": false,
+    "retention_percentage_reproduced": false,
+    "default_analysis_mode": "regions",
+    "demo_output_positions": 80000,
+    "full_mode_explicit_flag": "--full-chr6",
+    "full_plan_windows": 3903,
+    "full_plan_tiles": 489,
+    "region_sparse_merge_and_bh": "passed",
+    "full_mode_does_not_mutate_demo_config": "passed",
+    "separate_mode_outputs_and_manifests": "passed",
+    "vllm_environment_tests": "63 passed",
+    "portable_input_setup": "8 added tests passed; local Wx/NASQ checks passed",
+    "context_vcf_export": "6 tests passed; real-source GT and all 3600 sample-window sequences/coordinate maps identical"
+  },
+  "test_log_sha256": "c9c4a8fb650552a6ceb5dd45a74264c1d306835b61bfd73236398cce27854e2d",
+  "test_command": "USE_TF=0 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 python -m unittest discover -s Scripts/wx/tests -v",
+  "note": "Toy end-to-end tests use indexed synthetic FASTA/VCF and a uniform-score stub; a separate tiny randomly initialized actual Mixtral validates Q/K/RoPE against eager. Neither is pretrained-model inference.",
+  "gpu_smoke_report": "docs/wx_gpu_smoke.json",
+  "input_setup_report": "docs/input_setup_validation.json",
+  "context_vcf_report": "docs/wx_context_vcf_validation.json"
+}

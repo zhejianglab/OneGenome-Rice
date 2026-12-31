@@ -1,0 +1,28 @@
+{
+  "experiment": "HSP18.0-CII four-condition single-window perturbation",
+  "source_model": "SAM2 checkpoint-5868800; model files excluded",
+  "local_chromosome": "HSP18_MH63_NIP_SUFFIX_48kb",
+  "container_length_bp": 48000,
+  "model_window_0": [
+    16000,
+    48000
+  ],
+  "gene_window2_interval_0": [
+    13967,
+    15395
+  ],
+  "mh63_gene": "OsMH_01G0076800; chr1:4429968-4431395; minus strand",
+  "mh63_window": "chr1:4416001-4448000",
+  "mh63_breakpoint_1": 4431160,
+  "nip_dna_donor": "chr01:4449794-4466634",
+  "nip_atac_donor": "chr1:4460580-4477420",
+  "replacement_length_bp": 16841,
+  "observed_mean_rna_cpm": {
+    "mh63_observed": 0.012607944435348697,
+    "nip_observed": 1.7609173234408864
+  },
+  "observed_sources": {
+    "mh63": "SAM2_MH63_1 minus-strand CPM BigWig, MH63 gene body",
+    "nip": "SAM2_NIP_1 minus-strand CPM BigWig, AGIS gene body"
+  }
+}

@@ -1,0 +1,248 @@
+# ==============================================================================
+# config.yaml — Evaluation configuration for gene expression prediction
+#
+# Usage:
+#   python run_evaluation.py --config config.yaml
+#
+# Each entry in `tasks` describes one evaluation run:
+#   - predict_csv: list of per-chromosome prediction CSVs produced by inference
+#                  (columns: chromosome, start, end, predicted_expression, true_expression)
+#   - sample:      cultivar (variety) name being predicted
+#   - gff:         gene annotation (GFF3) for aggregating window predictions to genes/exons
+#   - split:       train / test — which split this sample belongs to
+#   - chromosome:  chromosome tag for each CSV; "all" keeps the CSV's own chromosome column
+#   - strand:      strand tag for each CSV: total / plus / minus
+#   - biosample:   tissue / assay group label (e.g. CSQ)
+#   - modality:    data modality (e.g. RNA-seq)
+# ==============================================================================
+
+# Where evaluation result CSVs are written
+output_dir: /mnt/rice/default/Workspace/yangdong/gene_expression_prediction/answer/metrices/RNA-seq_CSQ2
+
+# Prediction outputs from RiceModel4-SFT-multi-species 0730 checkpoint.
+# Only RNAseq- files are used; strands are merged as "total".
+tasks:
+  - predict_csv: 
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P1/Chr01/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P1/Chr02/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P1/Chr03/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P1/Chr04/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P1/Chr05/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P1/Chr06/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P1/Chr07/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P1/Chr08/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P1/Chr09/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P1/Chr10/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P1/Chr11/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P1/Chr12/biosample__Panicle1_all_RNAseq-_predictions.csv
+    sample: Huanghuazhan
+    gff: /mnt/rice/default/Workspace/xuxiaolong/RNAprediction/ref/P1.IRGSP.liftoff.gff3
+    split: train
+    chromosome: 
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+    strand:
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+    biosample: CSQ
+    modality: RNA-seq
+
+  - predict_csv: 
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P4/Chr01/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P4/Chr02/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P4/Chr03/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P4/Chr04/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P4/Chr05/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P4/Chr06/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P4/Chr07/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P4/Chr08/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P4/Chr09/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P4/Chr10/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P4/Chr11/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P4/Chr12/biosample__Panicle1_all_RNAseq-_predictions.csv
+    sample: IAC25
+    gff: /mnt/rice/default/Workspace/xuxiaolong/RNAprediction/ref/P4.IRGSP.liftoff.gff3
+    split: train
+    chromosome: 
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+    strand:
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+    biosample: CSQ
+    modality: RNA-seq
+
+  - predict_csv: 
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P6/Chr01/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P6/Chr02/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P6/Chr03/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P6/Chr04/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P6/Chr05/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P6/Chr06/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P6/Chr07/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P6/Chr08/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P6/Chr09/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P6/Chr10/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P6/Chr11/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P6/Chr12/biosample__Panicle1_all_RNAseq-_predictions.csv
+    sample: Wuyungeng
+    gff: /mnt/rice/default/Workspace/xuxiaolong/RNAprediction/ref/P6.IRGSP.liftoff.gff3
+    split: train
+    chromosome: 
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+    strand:
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+    biosample: CSQ
+    modality: RNA-seq
+
+  - predict_csv: 
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P7/Chr01/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P7/Chr02/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P7/Chr03/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P7/Chr04/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P7/Chr05/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P7/Chr06/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P7/Chr07/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P7/Chr08/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P7/Chr09/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P7/Chr10/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P7/Chr11/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P7/Chr12/biosample__Panicle1_all_RNAseq-_predictions.csv
+    sample: Xiushui134
+    gff: /mnt/rice/default/Workspace/xuxiaolong/RNAprediction/ref/P7.IRGSP.liftoff.gff3
+    split: test
+    chromosome: 
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+    strand:
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+    biosample: CSQ
+    modality: RNA-seq
+
+  - predict_csv: 
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P11/Chr01/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P11/Chr02/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P11/Chr03/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P11/Chr04/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P11/Chr05/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P11/Chr06/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P11/Chr07/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P11/Chr08/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P11/Chr09/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P11/Chr10/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P11/Chr11/biosample__Panicle1_all_RNAseq-_predictions.csv
+      - /mnt/rice/default/Workspace/Rice-Genome/application/RNAseq/RiceModel4-SFT-multi-species/outputs/0730_P11/Chr12/biosample__Panicle1_all_RNAseq-_predictions.csv
+    sample: Zhongzao35
+    gff: /mnt/rice/default/Workspace/xuxiaolong/RNAprediction/ref/P11.IRGSP.liftoff.gff3
+    split: train
+    chromosome: 
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+      - all
+    strand:
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+      - total
+    biosample: CSQ
+    modality: RNA-seq
