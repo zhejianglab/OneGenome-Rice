@@ -36,8 +36,6 @@ OGR follows a Transformer decoder with **Mixture-of-Experts (MoE)** layers. Main
 
 The following table summarizes key specifications.
 
-<div align="center">
-
 ### Training Process
 
 OGR pre-training is built on **[Megatron-LM](https://github.com/NVIDIA/Megatron-LM)** with **5D parallelism** (**TP, PP, CP, DP, EP**).
@@ -106,13 +104,9 @@ docker run -it --gpus all --shm-size 32g zjlabogr/onegenomerice:mega /bin/bash
 
 OGR models are available for download from [Hugging Face](https://huggingface.co/ZhejiangLab/OneGenomeRice) and [ModelScope](https://modelscope.cn/models/zhejianglab/OneGenomeRice). Each model employs a hybrid Mixture-of-Experts (MoE) architecture and supports analysis at single-nucleotide resolution.
 
-<div align="center">
-
 ### Benchmark Download
 
 Benchmark is available for download from [Hugging Face](https://huggingface.co/datasets/ZhejiangLab/RiceBenchmark) and [ModelScope](https://modelscope.cn/datasets/zhejianglab/RiceBenchmark).
-
-<div align="center">
 
 ## 5. Application Scenarios
 
